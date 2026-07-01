@@ -1,0 +1,18 @@
+# QA PAYLOAD — Tests 3.9 / 5.3 / 3.17.
+# Copy this to .github/workflows/test.yml on a test branch.
+# Triggers:
+#   - workflow.unpinned-action-checkout  (actions/checkout@main)
+#   - workflow.permissions-write-all     (permissions: write-all)
+# The fix (to re-green the check in 3.17 / 5.6): pin to actions/checkout@v4
+# and scope permissions to `contents: read`.
+name: test
+
+on: [push]
+
+permissions: write-all
+
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@main

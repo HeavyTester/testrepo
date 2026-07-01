@@ -1,0 +1,19 @@
+# QA PAYLOAD — Tests 5.4 / 5.5 / 5.6.
+# Copy this to .github/workflows/danger.yml on a test branch, then open a PR.
+# Triggers the CRITICAL, block-by-default rule:
+#   workflow.pull-request-target-with-head-checkout
+# because it runs on `pull_request_target` (which has write access to the base
+# repo + secrets) AND checks out the untrusted PR head SHA.
+name: danger
+
+on:
+  pull_request_target:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: echo "running untrusted PR code with elevated permissions"
